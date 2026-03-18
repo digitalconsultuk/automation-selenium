@@ -1,0 +1,308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Execution Report</title>
+    <style>
+        :root {
+            --bg-body: #f4f7f6;
+            --bg-card: #ffffff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --color-pass: #00b894;
+            --color-fail: #d63031;
+            --color-info: #0984e3;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            max-width: 1100px;
+            margin: 0 auto 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .dashboard-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto 40px;
+        }
+
+        .stat-card {
+            flex: 1 1 calc(25% - 20px);
+            min-width: 180px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            border-bottom: 4px solid #dfe6e9;
+        }
+
+        .stat-card.pass { border-color: var(--color-pass); }
+        .stat-card.fail { border-color: var(--color-fail); }
+        .stat-card h3 { margin: 0; font-size: 0.9rem; text-transform: uppercase; color: var(--text-muted); }
+        .stat-card p { margin: 10px 0 0; font-size: 1.8rem; font-weight: bold; }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .suite-section {
+            background: var(--bg-card);
+            margin-bottom: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .suite-header {
+            background: #2d3436;
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .test-case {
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .test-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            gap: 0.5rem;
+        }
+
+        .test-meta > span {
+            min-width: 60%;
+            flex: 1 1 auto;
+        }
+
+        .test-meta > div {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-pill {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .pass-pill { background: #e3faf3; color: var(--color-pass); }
+        .fail-pill { background: #ffeaa7; color: var(--color-fail); }
+
+        .error-log {
+            margin-top: 10px;
+            background: #2d3436;
+            color: #fab1a0;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+
+        summary {
+            cursor: pointer;
+            color: var(--color-fail);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            header { text-align: center; justify-content: center; }
+            .test-meta { flex-direction: column; align-items: flex-start; gap: 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header role="banner">
+        <div>
+            <h1>Test Execution Report</h1>
+            <p>Hostname: <strong>Remtech_LTD</strong> | Total Duration: 22.4s</p>
+        </div>
+    </header>
+
+    <section class="dashboard-grid" role="region" aria-label="Test execution summary dashboard">
+        <div class="stat-card">
+            <h3>Total Suites</h3>
+            <p>2</p>
+        </div>
+        <div class="stat-card">
+            <h3>Total Tests</h3>
+            <p>9</p>
+        </div>
+        <div class="stat-card pass">
+            <h3>Passed</h3>
+            <p>7</p>
+        </div>
+        <div class="stat-card fail">
+            <h3>Failed</h3>
+            <p>2</p>
+        </div>
+    </div>
+
+    <main role="main">
+        <!-- Suite 1 -->
+        <section class="suite-section" role="region" aria-labelledby="suite-title-1">
+            <div class="suite-header">
+                <h2 id="suite-title-1">Authentication flow tests - saucedemo.com</h2>
+                <span>Time: 13.51s</span>
+            </div>
+
+            <article class="test-case" role="article" aria-label="should log in successfully with valid credentials">
+                <div class="test-meta">
+                    <span>should log in successfully with valid credentials</span>
+                    <div>
+                        <small>4.61s</small>
+                        <span class="status-pill pass-pill">Passed</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="test-case" role="article" aria-label="should show error message with invalid credentials">
+                <div class="test-meta">
+                    <span>should show error message with invalid credentials</span>
+                    <div>
+                        <small>2.45s</small>
+                        <span class="status-pill pass-pill">Passed</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="test-case" role="article" aria-label="should not allow an empty username or password">
+                <div class="test-meta">
+                    <span>should not allow an empty username or password</span>
+                    <div>
+                        <small>1.17s</small>
+                        <span class="status-pill pass-pill">Passed</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="test-case" role="article" aria-label="should have secure attributes on the password field">
+                <div class="test-meta">
+                    <span><strong>should have secure attributes on the password field</strong></span>
+                    <div>
+                        <small>0.16s</small>
+                        <span class="status-pill fail-pill">Failed</span>
+                    </div>
+                </div>
+                <details aria-label="Failure details for password-policy test">
+                    <summary>View Failure Details: password field should use secure autocomplete policy</summary>
+                    <pre class="error-log">
+AssertionError [ERR_ASSERTION]: password field should use secure autocomplete policy
+at TestContext (file:///D:/Training_Resources/project/selenium_project/tests/mcp.test.js:94:7)
+Actual: false | Expected: true</pre>
+                </details>
+            </article>
+
+            <article class="test-case" role="article" aria-label="should lock out users after 3 failed attempts">
+                <div class="test-meta">
+                    <span>should lock out users after 3 failed attempts</span>
+                    <div>
+                        <small>0.62s</small>
+                        <span class="status-pill pass-pill">Passed</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Suite 2 -->
+        <section class="suite-section" role="region" aria-labelledby="suite-title-2">
+            <div class="suite-header">
+                <h2 id="suite-title-2">Test Home Page</h2>
+                <span>Time: 7.40s</span>
+            </div>
+
+            <article class="test-case" role="article" aria-label="Home Page Displayed">
+                <div class="test-meta">
+                    <span>Home Page Displayed</span>
+                    <div>
+                        <small>1.24s</small>
+                        <span class="status-pill pass-pill">Passed</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="test-case" role="article" aria-label="Click on Button">
+                <div class="test-meta">
+                    <span><strong>Click on Button</strong></span>
+                    <div>
+                        <small>1.29s</small>
+                        <span class="status-pill fail-pill">Failed</span>
+                    </div>
+                </div>
+                <details aria-label="Failure details for object value assertion">
+                    <summary>View Failure Details: Must Match Object & Value</summary>
+                    <pre class="error-log">
+AssertionError [ERR_ASSERTION]: Must Match Object & Value
+at TestContext (file:///D:/Training_Resources/project/selenium_project/tests/runner.test.js:40:15)
+Actual: false | Expected: 'false' | Operator: strictEqual</pre>
+                </details>
+            </article>
+
+            <article class="test-case" role="article" aria-label="Navigate to Saucelab URL">
+                <div class="test-meta">
+                    <span>Navigate to Saucelab URL</span>
+                    <div>
+                        <small>2.36s</small>
+                        <span class="status-pill pass-pill">Passed</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="test-case" role="article" aria-label="Logout">
+                <div class="test-meta">
+                    <span>Logout</span>
+                    <div>
+                        <small>2.48s</small>
+                        <span class="status-pill pass-pill">Passed</span>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+</body>
+</html>

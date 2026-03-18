@@ -1,0 +1,22 @@
+{
+  "name": "selenium_project",
+  "version": "1.0.0",
+  "description": "for web-app automation project",
+  "main": "",
+  "scripts": {
+    "clean": "del folder-name",
+    "test": "node --test  --test-reporter=junit  --test-reporter-destination=./report/report.html && cd util && node reportgenerator.js",
+    "posttest": "cd util && node reportgenerator.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^1.44.0",
+    "selenium-webdriver": "^4.40.0"
+  },
+  "type": "module",
+  "engineStrict": false,
+  "devDependencies": {
+    "mochawesome": "^7.1.4"
+  }
+}
