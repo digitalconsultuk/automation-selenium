@@ -41,7 +41,6 @@ export async function read_reporter_file() {
       },
     },
   });
-  //console.log(response.text);
   await files.writeFile(path_to_file, response.text, { encoding: "utf-8" });
 }
 await read_reporter_file();
